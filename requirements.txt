@@ -1,0 +1,36 @@
+# Application Streamlit unifiée : CNN fissures de chaussée + LSTM Exxon Mobil
+#
+# Profil RAPIDE (recommandé pour Streamlit Community Cloud) :
+#   PyTorch CPU uniquement. Les deux pages ont un modèle PyTorch natif.
+#   Pour activer en plus l'option Keras / TensorFlow, voir
+#   requirements-tensorflow.txt (déploiement plus long et plus gourmand).
+#
+# Versions épinglées = celles testées dans le projet (6 décembre 2026).
+# Sur Streamlit Cloud, choisir Python 3.12 dans les réglages avancés.
+
+# Roue PyTorch CPU : évite ~2,5 Go de dépendances CUDA inutiles sur Streamlit Cloud.
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+# Interface
+streamlit==1.68.0
+
+# Calcul et données
+numpy==2.4.6
+pandas==2.2.3
+scipy==1.17.0
+scikit-learn==1.8.0
+joblib==1.6.0
+
+# Images : version headless = pas besoin de libGL sur Streamlit Cloud.
+Pillow==11.0.0
+opencv-python-headless==5.1.0.95
+
+# Réseau et sérialisation
+requests==2.34.2
+safetensors==0.8.0
+
+# Modèles PyTorch
+# torch et torchvision viennent tous les deux du dépôt CPU officiel :
+# pas de roues CUDA de ~2,5 Go sur Streamlit Cloud.
+torch==2.15.0+cpu
+torchvision==0.29.2+cpu

@@ -1,0 +1,27 @@
+{
+  "moyenne": [
+    0.5970776081085205,
+    0.5112507343292236,
+    0.42352384328842163
+  ],
+  "ecart": [
+    0.15407398343086243,
+    0.1526966392993927,
+    0.15929120779037476
+  ],
+  "taille": 128,
+  "graine": 42,
+  "n_train": 24013,
+  "n_val": 5942,
+  "n_externe": 399,
+  "n_images_brutes": 30000,
+  "n_groupes": 18281,
+  "n_ambigus": 3,
+  "recouvrement_externe": 0,
+  "classes": [
+    "Negatif - pas de fissure",
+    "Positif - fissure"
+  ],
+  "provenance_test": "https://github.com/ultralytics/assets/releases/download/v0.0.0/crack-seg.zip",
+  "note_stats": "moyenne et écart calculés en float64 sur le train uniquement"
+}

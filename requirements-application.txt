@@ -1,0 +1,8 @@
+# Fichier historique de l'application unifiée.
+# Le déploiement Streamlit Cloud utilise requirements.txt à la racine.
+# Ici : le profil rapide PyTorch CPU, avec l'option TensorFlow en commentaire.
+-r requirements.txt
+
+# Optionnel : version Keras / TensorFlow (voir requirements-tensorflow.txt)
+# tensorflow-cpu==2.22.0
+# keras==3.15.1

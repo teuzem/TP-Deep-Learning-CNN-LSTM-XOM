@@ -1,0 +1,96 @@
+{
+  "xom": {
+    "symbole": "XOM",
+    "source": "https://query1.finance.yahoo.com/v8/finance/chart/XOM",
+    "parametres": {
+      "period1": 946684800,
+      "period2": 1796169600,
+      "interval": "1d",
+      "events": "div,split"
+    },
+    "devise": "USD",
+    "place": "NYSE",
+    "premiere_seance": "2000-01-03",
+    "derniere_seance": "2026-11-30",
+    "nombre_seances": 6768,
+    "dividendes": 109,
+    "splits": [
+      {
+        "date": 995549400,
+        "numerator": 2.0,
+        "denominator": 1.0,
+        "splitRatio": "2:1"
+      }
+    ],
+    "recupere_le": "2026-12-01T00:41:04+00:00"
+  },
+  "contextes": {
+    "CL=F": {
+      "symbole": "CL=F",
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/CL=F",
+      "parametres": {
+        "period1": 946684800,
+        "period2": 1796169600,
+        "interval": "1d",
+        "events": "div,split"
+      },
+      "devise": "USD",
+      "place": "NY Mercantile",
+      "premiere_seance": "2000-08-23",
+      "derniere_seance": "2026-12-01",
+      "nombre_seances": 6596,
+      "dividendes": 0,
+      "splits": [],
+      "recupere_le": "2026-12-01T00:41:06+00:00"
+    },
+    "^GSPC": {
+      "symbole": "^GSPC",
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/^GSPC",
+      "parametres": {
+        "period1": 946684800,
+        "period2": 1796169600,
+        "interval": "1d",
+        "events": "div,split"
+      },
+      "devise": "USD",
+      "place": "SNP",
+      "premiere_seance": "2000-01-03",
+      "derniere_seance": "2026-11-30",
+      "nombre_seances": 6768,
+      "dividendes": 0,
+      "splits": [],
+      "recupere_le": "2026-12-01T00:41:09+00:00"
+    },
+    "^VIX": {
+      "symbole": "^VIX",
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/^VIX",
+      "parametres": {
+        "period1": 946684800,
+        "period2": 1796169600,
+        "interval": "1d",
+        "events": "div,split"
+      },
+      "devise": "USD",
+      "place": "Cboe Indices",
+      "premiere_seance": "2000-01-03",
+      "derniere_seance": "2026-11-30",
+      "nombre_seances": 6771,
+      "dividendes": 0,
+      "splits": [],
+      "recupere_le": "2026-12-01T00:41:11+00:00"
+    }
+  },
+  "formats": {
+    "close": "cours affiche, deja ajuste des splits par Yahoo",
+    "adjclose": "cours ajuste des splits et des dividendes"
+  },
+  "sha256": {
+    "xom_ohlcv.csv": "0b0a7a31c239868aa80a8415ab5014ff224e78f956a10ab92af402ec2a358df0",
+    "contextes_ohlcv.csv": "d96964beb871f1da3173523ed2380c400142c8c3e3e2666854b80dc8ebe27d64"
+  },
+  "versions": {
+    "python": "3.11.9",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3"
+  }
+}

@@ -1,0 +1,84 @@
+# Projet Deep Learning - exclusions Git / GitHub / Streamlit Cloud
+#
+# Ces fichiers restent sur le disque : ils sont seulement ignorés par Git.
+# Limites GitHub : 100 Mo maximum par fichier, dépôt < 1 Go conseillé.
+# L'application Streamlit déployée n'a besoin que des petits artefacts
+# conservés (modèles finaux, metadata, figures, test externe).
+
+# 1. Jeu de données d'entraînement Kaggle (le test externe est conservé)
+# Dataset d'entraînement : plus de 700 Mo sur Kaggle, 30 000 images.
+CNN Pavament-cracks/pavament-crack-data/
+
+# Le test externe reste versionné : l'application s'en sert pour ses exemples.
+!CNN Pavament-cracks/external-test/
+!CNN Pavament-cracks/external-test/**
+
+# 2. Sorties de notebooks trop volumineuses pour GitHub
+# Tenseurs de preprocessing : 19 à 188 Mo par fichier, ~1,4 Go au total
+**/tensors/
+*.npy
+
+# Caches d'embeddings : 139 et 164 Mo par fichier
+**/embeddings_cache.npz
+
+# Tableaux NumPy intermédiaires (fenêtres d'entraînement, ...).
+# On garde les deux .npz lus par l'application Streamlit.
+*.npz
+!**/ood_params.npz
+!**/residus_predictions.npz
+
+# Poids et exports intermédiaires (doublons des modèles finaux)
+# Attention : pas de motif *.keras ici. Les modèles finaux .keras lus par
+# l'application (CNN Keras et LSTM XOM Keras) doivent rester versionnés.
+*.weights.h5
+*.h5
+*.pt
+*.pt2
+*.pth
+*.pkl
+*.pickle
+*.onnx
+*.onnx.data
+*.tflite
+**/saved_model/
+**/checkpoints/
+**/tensorflow_v1_backup/
+
+# Archives de datasets ou d'exports (à retélécharger, jamais à pousser)
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.rar
+
+# Journaux d'entraînement (TensorBoard, Weights & Biases, Lightning)
+**/logs/
+*.tfevents.*
+**/wandb/
+**/lightning_logs/
+
+# 3. Python, environnements virtuels, caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+ENV/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# 4. Secrets et réglages locaux (ne jamais pousser)
+.streamlit/secrets.toml
+.env
+.env.*
+
+# 5. Système et éditeurs
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

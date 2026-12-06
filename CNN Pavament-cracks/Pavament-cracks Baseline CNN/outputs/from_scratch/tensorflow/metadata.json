@@ -1,0 +1,80 @@
+{
+  "tache": "classification binaire d'images de route (fissure / pas de fissure)",
+  "classes": [
+    "Negatif - pas de fissure",
+    "Positif - fissure"
+  ],
+  "framework": "TensorFlow 2.21.0 / Keras 3.15.1",
+  "entree": {
+    "taille": [
+      128,
+      128,
+      3
+    ],
+    "layout": "NHWC",
+    "dtype": "float32",
+    "plage": [
+      0,
+      1
+    ],
+    "moyenne": [
+      0.5970776081085205,
+      0.5112507343292236,
+      0.42352384328842163
+    ],
+    "ecart": [
+      0.15407398343086243,
+      0.1526966392993927,
+      0.15929120779037476
+    ],
+    "preprocessing": "letterbox avec padding par réflexion, puis /255 et normalisation intégrées au modèle"
+  },
+  "sortie": {
+    "nom": "probabilite",
+    "activation": "sigmoid",
+    "seuil": 0.5,
+    "interpretation": "probabilité de fissure"
+  },
+  "metriques": {
+    "validation": {
+      "jeu": "validation interne",
+      "accuracy": 0.9279703803433188,
+      "precision": 0.8918181818181818,
+      "recall": 0.9764432647644327,
+      "f1": 0.9322141273360786,
+      "auc": 0.9813399264271288
+    },
+    "test_externe": {
+      "jeu": "test externe",
+      "accuracy": 0.7644110275689223,
+      "precision": 0.835,
+      "recall": 0.7324561403508771,
+      "f1": 0.780373831775701,
+      "auc": 0.8150713039909716
+    }
+  },
+  "entrainement": {
+    "epoches": 3,
+    "batch": 128,
+    "optimiseur": "Adam(1e-3)",
+    "graine": 42,
+    "augmentation": [
+      "flip H/V",
+      "luminosité +/-0.10",
+      "contraste 0.85-1.15"
+    ]
+  },
+  "graine": 42,
+  "seed": 42,
+  "versions": {
+    "tensorflow": "2.21.0",
+    "keras": "3.15.1",
+    "onnx": "1.23.2",
+    "onnxruntime": "1.32.0",
+    "python": "3.11.9"
+  },
+  "fichiers": {
+    "model.keras": "4f5ed2f56b49be73ccc33c1379c89d1084d08f548d27ce2040024ffeba0c0b4e",
+    "model.onnx": "00052c7b500e38a58da5bf21a71075b4b5aafc7c36059d62467afa2a5f09cf57"
+  }
+}

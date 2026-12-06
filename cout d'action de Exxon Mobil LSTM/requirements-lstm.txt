@@ -1,0 +1,24 @@
+# Entraînement / évaluation / export du LSTM XOM (TensorFlow / Keras)
+tensorflow>=2.15,<2.22
+numpy>=1.26,<3
+pandas>=2.0
+matplotlib>=3.7
+scikit-learn>=1.3
+scipy>=1.10
+seaborn>=0.12
+requests>=2.31
+joblib>=1.3
+# Export ONNX (déploiement hors Python)
+onnx>=1.16
+tf2onnx>=1.16
+onnxruntime>=1.18
+# Notebooks et exécution
+jupyter>=1.0
+ipykernel>=6.29
+nbconvert>=7.16
+# Service d'inférence écrit par le notebook 04
+fastapi>=0.110
+uvicorn>=0.29
+pydantic>=2.6
+# yfinance n'est pas utilisé : l'endpoint chart de Yahoo suffit et évite une dépendance.
+# Pour un usage commercial, remplacer la source par un fournisseur licencié (CRSP / Refinitiv).

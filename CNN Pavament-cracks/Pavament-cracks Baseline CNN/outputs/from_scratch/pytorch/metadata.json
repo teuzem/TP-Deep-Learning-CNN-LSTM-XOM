@@ -1,0 +1,79 @@
+{
+  "tache": "classification binaire d'images de route (fissure / pas de fissure)",
+  "classes": [
+    "Negatif - pas de fissure",
+    "Positif - fissure"
+  ],
+  "framework": "PyTorch 2.15.0+cpu",
+  "entree": {
+    "taille": [
+      128,
+      128,
+      3
+    ],
+    "layout": "NCHW",
+    "dtype": "float32",
+    "plage": [
+      0,
+      1
+    ],
+    "moyenne": [
+      0.5970776081085205,
+      0.5112507343292236,
+      0.42352384328842163
+    ],
+    "ecart": [
+      0.15407398343086243,
+      0.1526966392993927,
+      0.15929120779037476
+    ],
+    "preprocessing": "letterbox avec padding par reflexion, /255 puis normalisation integree au modele"
+  },
+  "sortie": {
+    "nom": "probabilite",
+    "activation": "sigmoid appliquee dans l export ONNX",
+    "seuil": 0.5,
+    "interpretation": "probabilite de fissure"
+  },
+  "metriques": {
+    "validation": {
+      "jeu": "validation interne",
+      "accuracy": 0.8147088522383036,
+      "precision": 0.9751614505712867,
+      "recall": 0.6512939615129396,
+      "f1": 0.7809826934553411,
+      "auc": 0.9559055690928671
+    },
+    "test_externe": {
+      "jeu": "test externe",
+      "accuracy": 0.5989974937343359,
+      "precision": 0.925,
+      "recall": 0.32456140350877194,
+      "f1": 0.4805194805194805,
+      "auc": 0.7907304811736945
+    }
+  },
+  "entrainement": {
+    "epoches": "poids restaures du meilleur point sauvegarde",
+    "batch": 128,
+    "optimiseur": "Adam(1e-3)",
+    "graine": 42,
+    "augmentation": [
+      "flip H/V",
+      "rotation 90",
+      "luminosite 0.92-1.08"
+    ]
+  },
+  "graine": 42,
+  "seed": 42,
+  "versions": {
+    "torch": "2.15.0+cpu",
+    "onnx": "1.23.2",
+    "onnxruntime": "1.32.0",
+    "python": "3.11.9"
+  },
+  "fichiers": {
+    "model.safetensors": "86c255d7488c3d663dde4d0653f0d01ee1282d176e12ede4b04eda97e071002f",
+    "model.onnx": "a82fb564e3e643e14a26b3cf64904c6d7d8bf8495c06f23339d7e3108a9603c7"
+  }
+}

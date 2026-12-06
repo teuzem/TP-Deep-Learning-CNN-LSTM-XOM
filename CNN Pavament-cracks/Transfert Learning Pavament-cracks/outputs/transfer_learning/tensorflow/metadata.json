@@ -1,0 +1,394 @@
+{
+  "tache": "classification binaire d'images de route (fissure / pas de fissure), transfert learning MobileNetV2 fige",
+  "classes": [
+    "Negatif - pas de fissure",
+    "Positif - fissure"
+  ],
+  "backbone": "MobileNetV2 ImageNet include_top=False, fige (aucun poids/biais du backbone n'est entraine), BatchNorm en inference",
+  "meme_architecture_que_baseline": [
+    "entree 128x128x3 letterbox reflexion [0,1]",
+    "GlobalAveragePooling / AdaptiveAvgPool2d(1) -> 1280",
+    "Dense(32, relu) / Linear(1280,32)+ReLU",
+    "Dropout(0.20)",
+    "Dense(1, sigmoid) / Linear(32,1)",
+    "seuil 0.5 (et seuil Youden validation fourni)",
+    "memes classes"
+  ],
+  "framework": "TensorFlow/Keras",
+  "entree": {
+    "taille": [
+      128,
+      128,
+      3
+    ],
+    "layout": "NHWC",
+    "dtype": "float32",
+    "plage": [
+      0,
+      1
+    ],
+    "preprocessing": "image URL 128x128 letterbox+reflexion en uint8 -> float32/255 (app), puis Rescaling(2, offset=-1) DANS le graphe Keras/ONNX ; backbone fige en inference (BatchNorm eval)",
+    "nom_entree_modele": "image"
+  },
+  "sortie": {
+    "nom": "probabilite",
+    "activation": "sigmoid(z) BRUTE dans le graphe",
+    "seuil": 0.5,
+    "interpretation": "probabilite brute de fissure ; appliquer la temperature (calibration) avant le seuil dans l'application"
+  },
+  "sauvegarde": {
+    "format_principal": "model.keras (Keras 3, architecture+poids) charge par keras.models.load_model",
+    "formats": [
+      "model.keras",
+      "best.keras (copie identique du meilleur modele final)",
+      "model.weights.h5 (poids seuls, methode save_weights)",
+      "saved_model/ (TF SavedModel, modele.export)",
+      "model.tflite (LiteRT, DEFAULT)",
+      "model.onnx (NHWC, opset 17, preprocessing inclus)"
+    ],
+    "onnx_ecart_max_vs_natif": 2.3692846298217773e-06,
+    "onnx_layout": "NHWC"
+  },
+  "calibration": {
+    "methode": "temperature scalaire sur le logit, ajustee sur la validation uniquement ; classification au seuil 0.5 inchangee (signe du logit preserve)",
+    "application": "p_calibree = sigmoid(logit(p_brute)/T) a appliquer cote application (metadata lu par app_streamlit.py)",
+    "temperature": 1.0878466471614816,
+    "ece_validation_avant": 0.0012518133821586715,
+    "ece_validation_apres": 0.0010734525694440047,
+    "ece_test_externe_brute": 0.15856511364305823,
+    "ece_test_externe_calibree": 0.15869565237136113
+  },
+  "seuils": {
+    "seuil_principal": 0.5,
+    "seuil_youden_validation": 0.5416553616523743,
+    "indice_youden_validation": 0.9969846998161584,
+    "note": "le seuil Youden n'est calcule que sur la validation ; il n'a jamais servi a choisir le modele"
+  },
+  "ood": {
+    "methode": "distance de Mahalanobis dans l'espace d'embedding GAP (centroides des 2 classes calcules sur le train propre + copie augmentee, precision = inverse de la covariance intra-classe reticisee alpha=0.10) COMBINEE (OU) a la confiance calibree max(p_cal,1-p_cal)",
+    "parametres": "ood_params.npz (centroides, matrice de precision 1280x1280, seuils)",
+    "seuil_distance_mahalanobis": 43.12673215646635,
+    "quantile_mahalanobis_validation": 0.95,
+    "seuil_confiance": 0.9986253380775452,
+    "quantile_confiance_validation": 0.05,
+    "regle_application": "HORS DOMAINE si distance_mahalanobis > seuil_distance OU confiance_calibree < seuil_confiance ; sinon classer au seuil 0.5",
+    "acceptation": {
+      "validation": {
+        "mahalanobis": 0.9500168293503871,
+        "confiance": 0.9498485358465163,
+        "combine": 0.9059239313362504
+      },
+      "test_externe": {
+        "mahalanobis": 0.8195488721804511,
+        "confiance": 0.7192982456140351,
+        "combine": 0.6165413533834587
+      }
+    },
+    "images_hors_domaine": [
+      {
+        "fichier": "bruit.jpg",
+        "proba_brute": 0.00042333206511102617,
+        "proba_calibree": 0.0007923386724781017,
+        "confiance": 0.9992076613275219,
+        "distance_mahalanobis": 60.45040390979955,
+        "rejet_mahalanobis": true,
+        "rejet_confiance": false,
+        "verdict": "hors domaine"
+      },
+      {
+        "fichier": "chien.jpg",
+        "proba_brute": 0.6115316152572632,
+        "proba_calibree": 0.602792185424533,
+        "confiance": 0.602792185424533,
+        "distance_mahalanobis": 65.46191182411852,
+        "rejet_mahalanobis": true,
+        "rejet_confiance": true,
+        "verdict": "hors domaine"
+      },
+      {
+        "fichier": "damier.jpg",
+        "proba_brute": 0.0048999907448887825,
+        "proba_calibree": 0.007505978713427499,
+        "confiance": 0.9924940212865725,
+        "distance_mahalanobis": 103.63174045582244,
+        "rejet_mahalanobis": true,
+        "rejet_confiance": true,
+        "verdict": "hors domaine"
+      },
+      {
+        "fichier": "degrade.jpg",
+        "proba_brute": 0.002855712780728936,
+        "proba_calibree": 0.004574285009709822,
+        "confiance": 0.9954257149902902,
+        "distance_mahalanobis": 43.74384080503842,
+        "rejet_mahalanobis": true,
+        "rejet_confiance": true,
+        "verdict": "hors domaine"
+      },
+      {
+        "fichier": "uni.jpg",
+        "proba_brute": 0.03973173350095749,
+        "proba_calibree": 0.05079341121744534,
+        "confiance": 0.9492065887825547,
+        "distance_mahalanobis": 31.681437310687905,
+        "rejet_mahalanobis": false,
+        "rejet_confiance": true,
+        "verdict": "hors domaine"
+      }
+    ],
+    "avertissement": "5 images synthetiques seulement (chien, bruit, damier, degrade, uni) : verdicts indicatifs, pas une preuve statistique. L'ancienne regle energie du notebook etait incorrecte pour un logit unique et acceptait les 5 images (voir LISEZ_MOI.md)."
+  },
+  "metriques": {
+    "validation": {
+      "accuracy": 0.997980477953551,
+      "precision": 0.9980092899800929,
+      "recall": 0.9980092899800929,
+      "f1": 0.9980092899800929,
+      "auc": 0.9999911614650756,
+      "seuil": 0.5,
+      "matrice_confusion": [
+        [
+          2922,
+          6
+        ],
+        [
+          6,
+          3008
+        ]
+      ],
+      "jeu": "validation interne"
+    },
+    "validation_seuil_youden": {
+      "accuracy": 0.9984853584651633,
+      "precision": 0.9990036532713384,
+      "recall": 0.9980092899800929,
+      "f1": 0.99850622406639,
+      "auc": 0.9999911614650756,
+      "seuil": 0.5416553616523743,
+      "matrice_confusion": [
+        [
+          2925,
+          3
+        ],
+        [
+          6,
+          3008
+        ]
+      ]
+    },
+    "test_externe": {
+      "accuracy": 0.8295739348370927,
+      "precision": 0.9651162790697675,
+      "recall": 0.7280701754385965,
+      "f1": 0.83,
+      "auc": 0.9351723607263773,
+      "seuil": 0.5,
+      "matrice_confusion": [
+        [
+          165,
+          6
+        ],
+        [
+          62,
+          166
+        ]
+      ],
+      "jeu": "test externe"
+    },
+    "test_externe_seuil_youden_validation": {
+      "accuracy": 0.8270676691729323,
+      "precision": 0.9649122807017544,
+      "recall": 0.7236842105263158,
+      "f1": 0.8270676691729323,
+      "auc": 0.9351723607263773,
+      "seuil": 0.5416553616523743,
+      "matrice_confusion": [
+        [
+          165,
+          6
+        ],
+        [
+          63,
+          165
+        ]
+      ],
+      "jeu": "test externe (seuil Youden validation)"
+    },
+    "robustesse_corruptions_validation": {
+      "propre_sous_echantillon_val": {
+        "accuracy": 0.9983333333333333,
+        "precision": 0.9983333333333333,
+        "recall": 0.9983333333333333,
+        "f1": 0.9983333333333333,
+        "auc": 0.9999888888888888,
+        "seuil": 0.5,
+        "matrice_confusion": [
+          [
+            599,
+            1
+          ],
+          [
+            1,
+            599
+          ]
+        ]
+      },
+      "luminosite_x0.70": {
+        "accuracy": 0.9975,
+        "precision": 0.998330550918197,
+        "recall": 0.9966666666666667,
+        "f1": 0.9974979149291076,
+        "auc": 0.9999750000000001,
+        "seuil": 0.5,
+        "matrice_confusion": [
+          [
+            599,
+            1
+          ],
+          [
+            2,
+            598
+          ]
+        ]
+      },
+      "luminosite_x1.35": {
+        "accuracy": 0.9966666666666667,
+        "precision": 0.9966666666666667,
+        "recall": 0.9966666666666667,
+        "f1": 0.9966666666666667,
+        "auc": 0.9999861111111111,
+        "seuil": 0.5,
+        "matrice_confusion": [
+          [
+            598,
+            2
+          ],
+          [
+            2,
+            598
+          ]
+        ]
+      },
+      "contraste_x0.70": {
+        "accuracy": 0.995,
+        "precision": 0.9966555183946488,
+        "recall": 0.9933333333333333,
+        "f1": 0.994991652754591,
+        "auc": 0.9999583333333333,
+        "seuil": 0.5,
+        "matrice_confusion": [
+          [
+            598,
+            2
+          ],
+          [
+            4,
+            596
+          ]
+        ]
+      },
+      "bruit_gaussien_s15": {
+        "accuracy": 0.985,
+        "precision": 0.9948979591836735,
+        "recall": 0.975,
+        "f1": 0.9848484848484849,
+        "auc": 0.9988250000000001,
+        "seuil": 0.5,
+        "matrice_confusion": [
+          [
+            597,
+            3
+          ],
+          [
+            15,
+            585
+          ]
+        ]
+      },
+      "flou_gaussien_5x5": {
+        "accuracy": 0.9933333333333333,
+        "precision": 0.9983164983164983,
+        "recall": 0.9883333333333333,
+        "f1": 0.9932998324958124,
+        "auc": 0.9996444444444444,
+        "seuil": 0.5,
+        "matrice_confusion": [
+          [
+            599,
+            1
+          ],
+          [
+            7,
+            593
+          ]
+        ]
+      },
+      "niveaux_de_gris": {
+        "accuracy": 0.9983333333333333,
+        "precision": 0.9983333333333333,
+        "recall": 0.9983333333333333,
+        "f1": 0.9983333333333333,
+        "auc": 0.9999777777777777,
+        "seuil": 0.5,
+        "matrice_confusion": [
+          [
+            599,
+            1
+          ],
+          [
+            1,
+            599
+          ]
+        ]
+      }
+    },
+    "note_robustesse": "corruptions appliquees au sous-echantillon de validation tire a la graine 42 ; le test externe n'a servi ni a l'entrainement, ni a la calibration, ni aux seuils"
+  },
+  "entrainement": {
+    "protocole": "embeddings GAP du backbone fige calcules une fois (train propre + copie augmentee du meme train), tete seule entrainee sur ces embeddings, EarlyStopping sur val_auc, meilleurs poids restaures ; parite tete/modele complet verifiee",
+    "augmentation_copie": [
+      "flips H/V p=0.5",
+      "transposition p=0.3",
+      "luminosite xU[0.75,1.30] + U[-10,10]",
+      "contraste xU[0.75,1.25]",
+      "gamma U[0.80,1.25]",
+      "saturation xU[0.60,1.40]",
+      "bruit gaussien sigma U[3,12] p=0.3",
+      "flou 3x3 p=0.2"
+    ],
+    "epoches_tete": 27,
+    "batch_tete": 256,
+    "optimiseur": "Adam(1e-3)",
+    "graine": 42,
+    "backbone_entraine": false,
+    "quick": false,
+    "n_train_propre": 24013,
+    "n_train_augmente": 24013,
+    "n_val": 5942
+  },
+  "versions": {
+    "tensorflow": "2.21.0",
+    "keras": "3.15.1",
+    "onnx": "1.23.2",
+    "onnxruntime": "1.32.0",
+    "python": "3.11.9"
+  },
+  "fichiers_sha256": {
+    "best.keras": "84bb89ab483e12a041ea5ce63331991e25bd13c2f35f55f4449a70b463b92190",
+    "courbes_entrainement_roc.png": "cb49ac66a88c00e3c1a2b41b6126307ed535a4e267337ade9c806579b0e8420d",
+    "gradcam.png": "f4a77bd7301e79bcc58acbb3fe3c35b802ebe5b5293ff0683e28a1629b2db0a3",
+    "historique_tete.csv": "35e3e2b96f32db6995e489088357f077190174e9061b5bf81c2db7766996b3a6",
+    "matrices_confusion.png": "8db2f01bb3dd532f5b5392311a1a189fcaf0b0f2a38f0c158320f11f334c2be1",
+    "model.keras": "84bb89ab483e12a041ea5ce63331991e25bd13c2f35f55f4449a70b463b92190",
+    "model.onnx": "879fc0921797b53094ecde8737dc053069476c62ba159b0e315eb6df11cd9833",
+    "model.tflite": "6a97779701015dc1fb1661bf4a5ca8af3a201986ab3a7b9a52de488ef1df3c72",
+    "model.weights.h5": "6cdb1a2ae4ccb93bfa063737227cb548917038efb849c321221bc085f16712fb",
+    "ood_params.npz": "b22dd960bfc3e0186e803e7f3080c41511a1b18068886564a90d9f46727b25ee",
+    "robustesse_corruptions_val.png": "447f90b72289b3981dac0bab50e4fff72e490e57225791d52250a5d63e2379a3"
+  },
+  "avertissements": [
+    "Le modele exporte retourne la probabilite BRUTE : appliquer la temperature T avant de seuiller (voir calibration.application).",
+    "L'accuracy de validation interne surestime la performance sur un nouveau jeu de donnees : se fier au test externe et aux corruptions de validation.",
+    "Ne jamais utiliser le test externe pour choisir un seuil ou un hyperparametre (seuil Youden fourni = calcule sur la validation)."
+  ]
+}

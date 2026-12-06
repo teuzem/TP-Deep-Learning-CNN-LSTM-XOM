@@ -1,0 +1,20 @@
+# Application Streamlit - les deux frameworks sont chargeables au choix dans l'app
+# (import paresseux : seul le framework choisi est importe).
+streamlit>=1.37
+numpy
+Pillow
+opencv-python
+scikit-learn
+scipy
+# Framework Keras / TensorFlow (modele model.keras)
+tensorflow-cpu>=2.21
+keras>=3.15
+# Framework PyTorch (modele model.safetensors)
+torch>=2.15
+torchvision>=0.29
+safetensors
+# Verification/export des modeles (utilises a l'entrainement, pas requis par l'app)
+onnx
+onnxruntime
+tf2onnx
+matplotlib

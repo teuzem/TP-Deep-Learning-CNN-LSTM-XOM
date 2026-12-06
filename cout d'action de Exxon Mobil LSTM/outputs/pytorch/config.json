@@ -1,0 +1,149 @@
+{
+  "modele": "lstm_xom_20j",
+  "ticker": "XOM",
+  "lookback": 60,
+  "horizon": 20,
+  "pas": "1 séance de bourse",
+  "variables": [
+    "ret_1",
+    "ret_5",
+    "ret_20",
+    "vol_20",
+    "vol_60",
+    "garch_vol",
+    "range_hl",
+    "ret_oc",
+    "volume_z20",
+    "rsi_14",
+    "macd_norm",
+    "macd_signal",
+    "bb_position",
+    "drawdown_252",
+    "wti_ret_1",
+    "wti_ret_5",
+    "spx_ret_1",
+    "vix_log"
+  ],
+  "echelle_cible": [
+    1.0986566862165703,
+    1.5340944051107241,
+    1.871688273386497,
+    2.160357997061642,
+    2.422540759430372,
+    2.6451584467503273,
+    2.854499944418543,
+    3.0498018238255518,
+    3.2439257790324834,
+    3.4365637499554604,
+    3.622481389314317,
+    3.79046387468107,
+    3.9453276475602124,
+    4.096158818994622,
+    4.238457342193629,
+    4.361990579472716,
+    4.496730335396458,
+    4.630952259445815,
+    4.737724760777586,
+    4.84397421743395
+  ],
+  "mode_cible": "normalisee_vol",
+  "vol_reference": "vol_20",
+  "debut_sequence": "premier exemple après 252 séances d'historique, sans padding gauche",
+  "architecture": {
+    "classe": "LSTMMultiSorties (modele_pytorch.py)",
+    "couches": [
+      "LSTM(18,64,batch_first)",
+      "Dropout(0.10)",
+      "Linear(64,64)",
+      "ReLU",
+      "Dropout(0.05)",
+      "Linear(64,20)"
+    ],
+    "perte": "HuberLoss(delta=1) sur cible normalisée par vol_20",
+    "optimiseur": "Adam(lr=1e-3) + clip_grad_norm_(1.0) + ReduceLROnPlateau"
+  },
+  "hyperparametres": {
+    "graine": 42,
+    "epoque_retenue": 1,
+    "lots": 64,
+    "patience": 10,
+    "reduction_lr_patience": 6,
+    "formation": "directe multi-sorties, sans boucle autoregressive"
+  },
+  "preprocessing": {
+    "scaler": {
+      "methode": "RobustScaler (mediane / IQR), ajuste sur l'entrainement",
+      "echelle": [
+        0.015030110718016298,
+        0.03276299043277375,
+        0.06767760948854573,
+        0.005949680965323853,
+        0.005907058353139793,
+        0.004838416106162488,
+        0.010206849329893982,
+        0.012871697078925225,
+        1.3626248747513967,
+        15.440130127908105,
+        0.016682444853510413,
+        0.01604498005058988,
+        1.0366220892355913,
+        0.11011613368039658,
+        0.025194922380444407,
+        0.059747847278212585,
+        0.010193792153653014,
+        0.5341856303286643
+      ],
+      "centre": [
+        0.0002755608135542875,
+        0.0021242178954752333,
+        0.004323484074873374,
+        0.011619681037052642,
+        0.011823302054126718,
+        0.010141071061352515,
+        0.015336578304630888,
+        0.0003999495750086111,
+        -0.0688378775214919,
+        51.40036070150663,
+        0.0015844915047180943,
+        0.0013927673336154548,
+        0.11676070465702615,
+        -0.08578850012140282,
+        0.0007051752246565179,
+        0.0036341854187953437,
+        0.0005471958734788451,
+        2.8370295148436564
+      ],
+      "ecart_max_avant_ecretage": 14.708001136779785,
+      "seuil_ecretage": 8.0
+    },
+    "cible": "rendements log t+1..t+20 / vol_20[t] / echelle_cible",
+    "garch": {
+      "omega": 1.149354960321352e-06,
+      "alpha": 0.07876331551847372,
+      "beta": 0.8860871169606229,
+      "variance_inconditionnelle": 3.26989787182398e-05
+    },
+    "exogenes": [
+      "CL=F",
+      "^GSPC",
+      "^VIX"
+    ],
+    "alerte": "l'application doit calculer les 18 variables dans cet ordre, appliquer le scaler, puis multiplier la sortie par vol_20 du dernier jour et par echelle_cible"
+  },
+  "periodes": {
+    "entrainement": [
+      "2000-12-29",
+      "2018-12-31"
+    ],
+    "validation": [
+      "2019-01-02",
+      "2021-12-31"
+    ],
+    "test": [
+      "2022-01-03",
+      "2026-10-30"
+    ]
+  },
+  "correction_2026-12-05": "chaque sortie h est le rendement cumulé t->t+h ; prix = P0*exp(sortie_h remise en unités), sans cumul supplémentaire",
+  "framework": "pytorch"
+}

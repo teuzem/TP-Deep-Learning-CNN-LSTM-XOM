@@ -1,0 +1,77 @@
+{
+  "recupere_le": "2026-12-05T20:37:33+00:00",
+  "yahoo_frais": {
+    "derniere_seance_fraiche": "2026-12-04",
+    "derniere_seance_locale": "2026-11-30",
+    "dates_communes": 6768,
+    "ecart_close_max_usd": 2.842170943040401e-14,
+    "nb_ecarts_close_superieurs_a_0_005_usd": 0,
+    "seances_nouvelles": [
+      "2026-12-01",
+      "2026-12-02",
+      "2026-12-03",
+      "2026-12-04"
+    ]
+  },
+  "jours_deja_passes": {
+    "nb_seances_concernees": 4,
+    "mae_keras_usd": 0.7252632889350039,
+    "mae_torch_usd": 0.6038315013792399,
+    "mae_persistance_usd": 0.7750015258789062,
+    "nb_dans_bande_90_keras": 4,
+    "detail": [
+      {
+        "jour": 1,
+        "date_seance_reelle": "2026-12-01",
+        "date_calendaire_prevue_bdate": "2026-12-01",
+        "reel_yahoo_close": 162.11000061035156,
+        "prediction_keras": 161.57578959884432,
+        "prediction_torch": 161.5089126525132,
+        "erreur_keras_usd": -0.5342110115072387,
+        "erreur_torch_usd": -0.6010879578383594,
+        "borne_basse_90_keras": 155.88356102836275,
+        "borne_haute_90_keras": 167.02626334665914,
+        "dans_bande_90_keras": true
+      },
+      {
+        "jour": 2,
+        "date_seance_reelle": "2026-12-02",
+        "date_calendaire_prevue_bdate": "2026-12-02",
+        "reel_yahoo_close": 163.05999755859375,
+        "prediction_keras": 161.86042297921173,
+        "prediction_torch": 162.01250136808446,
+        "erreur_keras_usd": -1.1995745793820163,
+        "erreur_torch_usd": -1.0474961905092925,
+        "borne_basse_90_keras": 154.01310364812525,
+        "borne_haute_90_keras": 169.386218007986,
+        "dans_bande_90_keras": true
+      },
+      {
+        "jour": 3,
+        "date_seance_reelle": "2026-12-03",
+        "date_calendaire_prevue_bdate": "2026-12-03",
+        "reel_yahoo_close": 161.3699951171875,
+        "prediction_keras": 162.37668149449172,
+        "prediction_torch": 162.12666910863896,
+        "erreur_keras_usd": 1.00668637730422,
+        "erreur_torch_usd": 0.7566739914514642,
+        "borne_basse_90_keras": 152.06952932743496,
+        "borne_haute_90_keras": 171.41676219344552,
+        "dans_bande_90_keras": true
+      },
+      {
+        "jour": 4,
+        "date_seance_reelle": "2026-12-04",
+        "date_calendaire_prevue_bdate": "2026-12-04",
+        "reel_yahoo_close": 162.3000030517578,
+        "prediction_keras": 162.46058423930435,
+        "prediction_torch": 162.28993518603997,
+        "erreur_keras_usd": 0.1605811875465406,
+        "erreur_torch_usd": -0.01006786571784346,
+        "borne_basse_90_keras": 150.92505615616633,
+        "borne_haute_90_keras": 172.8727760828244,
+        "dans_bande_90_keras": true
+      }
+    ]
+  }
+}

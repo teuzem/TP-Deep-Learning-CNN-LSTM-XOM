@@ -1,0 +1,26 @@
+{
+  "source": "Ultralytics Crack-Seg (images de route reelles, masques polygonaux)",
+  "url": "https://github.com/ultralytics/assets/releases/download/v0.0.0/crack-seg.zip",
+  "documentation": "https://docs.ultralytics.com/datasets/segment/crack-seg",
+  "split_used": "test uniquement",
+  "patch_size": 160,
+  "positive_min_coverage": 0.0004,
+  "negative_safety_dilate_px": 6,
+  "max_per_image": 10,
+  "seed": 42,
+  "positive_patches": 425,
+  "negative_patches": 173,
+  "cleaning": {
+    "rows_initial": 598,
+    "rows_after_sha256_dedup": 592,
+    "rows_after_coverage_filter": 399,
+    "unreferenced_patches_deleted": 576,
+    "coverage_recomputed_from": "YOLO polygons in _extracted/labels/test",
+    "rule": "Positive >= 0.0004 de couverture; Negative < 0.0004; SHA256 unique"
+  },
+  "counts_clean": {
+    "Positive": 228,
+    "Negative": 171
+  },
+  "archive_note": "crack-seg.zip supprime: seul le split test est utilise et deja extrait."
+}

@@ -1,0 +1,17 @@
+# OPTION : ajouter la version Keras / TensorFlow à l'application.
+#
+# Ce fichier n'est PAS lu automatiquement par Streamlit Cloud.
+# Pour l'activer : copier les deux lignes ci-dessous à la fin de
+# requirements.txt, puis redéployer. L'option Keras / TensorFlow
+# apparaîtra alors dans les barres latérales (détection automatique).
+#
+# Les modèles Keras des deux pages sont déjà versionnés sur Git :
+#   CNN  : .../outputs/transfer_learning/tensorflow/model.keras
+#   LSTM : .../outputs/modele_final/lstm_xom.keras
+#
+# Compatibilité vérifiée : tensorflow-cpu 2.22.0 exige keras>=3.12.0
+# (3.15.1 convient) et numpy>=1.26 (2.4.6 convient). Python 3.12 est accepté.
+# Compter 2 à 4 minutes d'installation en plus et ~1 Go de RAM
+# supplémentaire quand un modèle TensorFlow est chargé.
+tensorflow-cpu==2.22.0
+keras==3.15.1

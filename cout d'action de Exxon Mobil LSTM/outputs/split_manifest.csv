@@ -1,0 +1,4 @@
+periode,debut,fin,lignes,fenetres
+entrainement,2000-12-29,2018-12-31,4528,4468
+validation,2019-01-02,2021-12-31,754,754
+test,2022-01-03,2026-10-30,1212,1212
