@@ -1,0 +1,11 @@
+# Configuration lue par uv quand Streamlit Cloud installe requirements.txt.
+#
+# Sans ce réglage, uv s'arrête au premier index qui contient un paquet :
+# l'index PyTorch CPU publie une ancienne version de requests (2.28.1),
+# donc le pin requests==2.34.2 de PyPI devient « introuvable » et le build
+# échoue sur « No solution found when resolving dependencies ».
+#
+# unsafe-best-match laisse uv comparer toutes les versions de tous les index
+# (PyPI + PyTorch CPU), comme le fait pip. Les index utilisés ici sont des
+# dépôts officiels, le risque de confusion de dépendances reste donc limité.
+index-strategy = "unsafe-best-match"

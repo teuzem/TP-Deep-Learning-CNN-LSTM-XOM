@@ -225,6 +225,15 @@ git push -f origin main
    - **Secrets** : rien à mettre.
 6. Cliquer sur **Deploy**.
 
+> **Important : la version de Python est figée au déploiement.** Elle ne peut
+> pas être changée après coup : pour la modifier, il faut supprimer l'app puis
+> la redéployer avec le même dépôt et la même URL, en choisissant `3.12` dans
+> **Advanced settings**. Les fichiers `runtime.txt` et `.python-version` sont
+> ignorés par Streamlit Cloud. Si les logs affichent
+> `Using Python 3.14.x environment`, c'est que l'app a été déployée avec la
+> mauvaise version : `pandas==2.2.3` n'a pas de roue pour Python 3.14 et pip
+> tente de le compiler depuis les sources, ce qui fait échouer l'installation.
+
 Les logs de déploiement s'affichent en direct. L'URL sera du type
 `https://<nom>.streamlit.app`.
 
@@ -244,6 +253,7 @@ Les logs de déploiement s'affichent en direct. L'URL sera du type
 | `requirements-tensorflow.txt` | **Option** : les deux lignes à ajouter à `requirements.txt` pour activer aussi Keras/TensorFlow. |
 | `requirements-application.txt` | Fichier historique : il renvoie à `requirements.txt`. |
 | `packages.txt` | Dépendances système apt : `libgomp1` (OpenMP utilisé par les roues binaires). |
+| `uv.toml` | Réglage uv pour l'installation : `index-strategy = "unsafe-best-match"`, sinon uv s'arrête à l'index PyTorch CPU qui publie une ancienne version de `requests`. |
 | `.streamlit/config.toml` | Réglages serveur (`maxUploadSize = 50 Mo`), thème et désactivation de la télémétrie. |
 
 Points clés de `requirements.txt` :
@@ -337,6 +347,9 @@ quelques secondes. Tout est optimisé pour que ce soit le plus court possible :
 | L'option **Keras / TensorFlow** n'apparaît pas | TensorFlow n'est pas installé | normal avec le profil rapide. Ajouter les lignes de `requirements-tensorflow.txt` pour l'activer. |
 | `ValueError: File not found ... model.keras` ou `lstm_xom.keras` | modèle Keras exclu par `.gitignore` | `git check-ignore -v "<chemin>"`, corriger `.gitignore`, puis `python verifier_avant_push.py`. |
 | `libgomp.so.1: cannot open shared object file` | bibliothèque OpenMP absente | `packages.txt` contient déjà `libgomp1` ; redéployer. |
+| `No solution found when resolving dependencies` avec `requests==2.34.2` | uv s'arrête au premier index qui contient `requests` : l'index PyTorch CPU ne publie que 2.28.1 | vérifier que `uv.toml` est à la racine avec `index-strategy = "unsafe-best-match"`, puis redéployer. |
+| `Failed building wheel for pandas` ou compilation de `pandas-2.2.3.tar.gz`, puis `installer returned a non-zero exit code` | Python 3.14 utilisé : `pandas==2.2.3` n'a pas de roue pour cette version | supprimer l'app et la redéployer avec **Python 3.12** dans Advanced settings (la version ne se change pas après déploiement). |
+| Les logs affichent `Using Python 3.14.x environment` | l'app a été déployée avec une version de Python trop récente | idem : supprimer et redéployer en 3.12 ; `runtime.txt` / `.python-version` ne sont pas pris en charge. |
 | Installation très longue / dépassement mémoire | roues CUDA tirées par `torch` | garder `--extra-index-url .../whl/cpu` et `torch==2.15.0+cpu`. |
 | `This app has gone over its resource limits` | RAM dépassée (plafond ~2,7 Go) | utiliser le profil rapide, ne charger qu'un framework, rebooter. |
 | Un modèle est introuvable sur le Cloud | fichier exclu par erreur dans `.gitignore` | `git check-ignore -v "<chemin>"`, puis `python verifier_avant_push.py` : il liste les artefacts requis. |

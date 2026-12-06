@@ -9,6 +9,8 @@
 # Sur Streamlit Cloud, choisir Python 3.12 dans les réglages avancés.
 
 # Roue PyTorch CPU : évite ~2,5 Go de dépendances CUDA inutiles sur Streamlit Cloud.
+# uv.toml (racine) active index-strategy = "unsafe-best-match" : sans lui, uv ne
+# regarde que l'index PyTorch pour requests et échoue sur requests==2.34.2.
 --extra-index-url https://download.pytorch.org/whl/cpu
 
 # Interface
