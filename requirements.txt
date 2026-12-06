@@ -18,13 +18,17 @@ streamlit==1.68.0
 
 # Calcul et données
 numpy==2.4.6
-pandas==2.2.3
+# pandas 2.3.3 = première 2.x avec une roue cp314 (Python 3.14). Avec 2.2.3,
+# pip/uv compilent depuis les sources sur 3.14 et le build échoue.
+pandas==2.3.3
 scipy==1.17.0
 scikit-learn==1.8.0
 joblib==1.6.0
 
 # Images : version headless = pas besoin de libGL sur Streamlit Cloud.
-Pillow==11.0.0
+# Pillow 11.3.0 = première 11.x avec une roue cp314 ; 11.0.0 serait compilée
+# depuis les sources sur Python 3.14 et échoue faute d'en-têtes zlib.
+Pillow==11.3.0
 opencv-python-headless==5.1.0.95
 
 # Réseau et sérialisation

@@ -230,9 +230,11 @@ git push -f origin main
 > la redéployer avec le même dépôt et la même URL, en choisissant `3.12` dans
 > **Advanced settings**. Les fichiers `runtime.txt` et `.python-version` sont
 > ignorés par Streamlit Cloud. Si les logs affichent
-> `Using Python 3.14.x environment`, c'est que l'app a été déployée avec la
-> mauvaise version : `pandas==2.2.3` n'a pas de roue pour Python 3.14 et pip
-> tente de le compiler depuis les sources, ce qui fait échouer l'installation.
+> `Using Python 3.14.x environment`, c'est que l'app a été déployée avec une
+> version de Python trop récente : 3.12 reste la version testée. Les pins de
+> `requirements.txt` (`pandas==2.3.3`, `Pillow==11.3.0`) ont désormais des roues
+> pour 3.14, mais si un paquet est compilé depuis les sources, c'est le signe
+> qu'une roue manque pour cette version de Python.
 
 Les logs de déploiement s'affichent en direct. L'URL sera du type
 `https://<nom>.streamlit.app`.
@@ -348,7 +350,7 @@ quelques secondes. Tout est optimisé pour que ce soit le plus court possible :
 | `ValueError: File not found ... model.keras` ou `lstm_xom.keras` | modèle Keras exclu par `.gitignore` | `git check-ignore -v "<chemin>"`, corriger `.gitignore`, puis `python verifier_avant_push.py`. |
 | `libgomp.so.1: cannot open shared object file` | bibliothèque OpenMP absente | `packages.txt` contient déjà `libgomp1` ; redéployer. |
 | `No solution found when resolving dependencies` avec `requests==2.34.2` | uv s'arrête au premier index qui contient `requests` : l'index PyTorch CPU ne publie que 2.28.1 | vérifier que `uv.toml` est à la racine avec `index-strategy = "unsafe-best-match"`, puis redéployer. |
-| `Failed building wheel for pandas` ou compilation de `pandas-2.2.3.tar.gz`, puis `installer returned a non-zero exit code` | Python 3.14 utilisé : `pandas==2.2.3` n'a pas de roue pour cette version | supprimer l'app et la redéployer avec **Python 3.12** dans Advanced settings (la version ne se change pas après déploiement). |
+| `Failed building wheel for pandas` / `Failed to build pillow`, puis `installer returned a non-zero exit code` | un paquet épinglé est compilé depuis les sources : sa roue binaire n'existe pas pour la version de Python de l'environnement | vérifier la ligne `Using Python 3.x environment` des logs ; supprimer l'app et la redéployer avec **Python 3.12** dans Advanced settings (la version ne se change pas après déploiement), ou épingler une version du paquet qui publie une roue pour cette version de Python. |
 | Les logs affichent `Using Python 3.14.x environment` | l'app a été déployée avec une version de Python trop récente | idem : supprimer et redéployer en 3.12 ; `runtime.txt` / `.python-version` ne sont pas pris en charge. |
 | Installation très longue / dépassement mémoire | roues CUDA tirées par `torch` | garder `--extra-index-url .../whl/cpu` et `torch==2.15.0+cpu`. |
 | `This app has gone over its resource limits` | RAM dépassée (plafond ~2,7 Go) | utiliser le profil rapide, ne charger qu'un framework, rebooter. |
