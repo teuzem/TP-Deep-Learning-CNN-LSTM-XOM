@@ -82,3 +82,7 @@ Thumbs.db
 desktop.ini
 .vscode/
 .idea/
+
+# 6. Fichiers accidentels de commandes mal formées (ex. « pip freeze > - »)
+-
+
