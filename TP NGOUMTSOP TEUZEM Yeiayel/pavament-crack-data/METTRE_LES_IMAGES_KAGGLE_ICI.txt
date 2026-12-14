@@ -1,0 +1,2 @@
+Placer ici les dossiers Positive et Negative du jeu Kaggle (30 000 images).
+Les notebooks 1 et 2 lisent pavament-crack-data/Positive et pavament-crack-data/Negative.

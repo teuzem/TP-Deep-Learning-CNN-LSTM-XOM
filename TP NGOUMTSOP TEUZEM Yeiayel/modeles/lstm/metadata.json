@@ -1,0 +1,45 @@
+{
+  "fichier": "modele.pt",
+  "variables": [
+    "ret_1",
+    "ret_5",
+    "ret_20",
+    "vol_20",
+    "vol_60",
+    "garch_vol",
+    "range_hl",
+    "ret_oc",
+    "volume_z20",
+    "rsi_14",
+    "macd_norm",
+    "macd_signal",
+    "bb_position",
+    "drawdown_252",
+    "wti_ret_1",
+    "wti_ret_5",
+    "spx_ret_1",
+    "vix_log"
+  ],
+  "lookback": 60,
+  "horizon": 20,
+  "fenetres": {
+    "train": 4468,
+    "validation": 754,
+    "test": 1212
+  },
+  "metriques": {
+    "test": {
+      "MAE": 4.380148520033802,
+      "RMSE": 5.967964532503596,
+      "MAPE %": 3.7886534320970298,
+      "direction": 0.5734323432343235
+    },
+    "persistance": {
+      "MAE": 4.420431853710258,
+      "RMSE": 6.0231246705474275,
+      "MAPE %": 3.8207233124729005,
+      "direction": 0.41006600660066006
+    }
+  },
+  "source": "https://query1.finance.yahoo.com/v8/finance/chart/XOM"
+}
