@@ -301,36 +301,36 @@ def onglet_image(titre, aide, chargeur, kind, dossier_modele):
     if cle not in st.session_state or st.session_state[cle][2] != tuple(noms):
         return
     lignes, images_gardees, _ = st.session_state[cle]
-    st.dataframe(pd.DataFrame(lignes))
     st.download_button("Télécharger les prédictions (csv)",
                        pd.DataFrame(lignes).to_csv(index=False).encode("utf-8"),
                        file_name="predictions_" + kind + ".csv", key=kind + "_dl")
-    choix = st.selectbox("Image à regarder de près", range(len(lignes)),
-                         format_func=lambda i: lignes[i]["fichier"], key=kind + "_sel")
-    ligne = lignes[choix]
-    st.metric("probabilité de fissure", f"{ligne['probabilité']:.3f}")
-    st.progress(ligne["probabilité"])
-    st.write("**" + ligne["verdict"] + "**")
-    if ligne["hors domaine"] == "oui":
-        stats = charger_ood(dossier_modele)
-        if stats is not None:
-            st.warning(f"Image hors domaine : elle est trop loin des photos de validation "
-                       f"(distance {ligne['distance']:.3f}, seuil {float(stats['seuil_distance']):.3f}). "
-                       f"La probabilité affichée est celle du modèle, sans correction, "
-                       f"mais il ne faut pas l'utiliser pour décider.")
-        else:
-            st.warning("Image hors domaine : la probabilité affichée est celle du modèle, sans correction, "
-                       "mais il ne faut pas l'utiliser pour décider.")
-    if st.button("Afficher le Grad-CAM", key=kind + "_cam"):
-        try:
-            couche = modele.blocs[10] if kind == "cnn" else modele.backbone[-1]
-            carte = grad_cam(modele, couche, images_gardees[choix], infos.get("taille", 128))
-            col1, col2 = st.columns(2)
-            col1.image(Image.fromarray(letterbox_image(images_gardees[choix], infos.get("taille", 128))),
-                       caption="image au format du modèle")
-            col2.image(carte, caption="Grad-CAM du score de fissure : les zones en rouge le font monter")
-        except Exception as erreur:
-            st.error("Le Grad-CAM a échoué : " + str(erreur))
+    st.write("Une ligne par image : photo, probabilité, verdict et Grad-CAM.")
+    stats = charger_ood(dossier_modele)
+    for i, ligne in enumerate(lignes):
+        st.divider()
+        image_col, resultat_col = st.columns([1, 3])
+        image_col.image(Image.fromarray(letterbox_image(images_gardees[i], infos.get("taille", 128))),
+                        caption=ligne["fichier"])
+        with resultat_col:
+            st.metric("probabilité de fissure", f"{ligne['probabilité']:.3f}")
+            st.progress(ligne["probabilité"])
+            st.write("**" + ligne["verdict"] + "**")
+            if ligne["hors domaine"] == "oui":
+                if stats is not None:
+                    st.warning(f"Image hors domaine : distance {ligne['distance']:.3f}, "
+                               f"seuil {float(stats['seuil_distance']):.3f}. "
+                               "La probabilité affichée est celle du modèle, sans correction, "
+                               "mais il ne faut pas l'utiliser pour décider.")
+                else:
+                    st.warning("Image hors domaine : la probabilité affichée est celle du modèle, "
+                               "sans correction, mais il ne faut pas l'utiliser pour décider.")
+            if st.button("Afficher le Grad-CAM", key=f"{kind}_cam_{i}"):
+                try:
+                    couche = modele.blocs[10] if kind == "cnn" else modele.backbone[-1]
+                    carte = grad_cam(modele, couche, images_gardees[i], infos.get("taille", 128))
+                    resultat_col.image(carte, caption="Grad-CAM du score de fissure : les zones en rouge le font monter")
+                except Exception as erreur:
+                    st.error("Le Grad-CAM a échoué : " + str(erreur))
 
 
 onglet_cnn, onglet_transfert, onglet_lstm = st.tabs(
