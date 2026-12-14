@@ -8,6 +8,45 @@
 !.streamlit/config.toml
 !TP NGOUMTSOP TEUZEM Yeiayel/
 !TP NGOUMTSOP TEUZEM Yeiayel/**
+# Artefacts necessaires aux applications CNN et LSTM deployees.
+!CNN Pavament-cracks/
+!CNN Pavament-cracks/external-test/
+!CNN Pavament-cracks/external-test/**
+!CNN Pavament-cracks/hors-domaine/
+!CNN Pavament-cracks/hors-domaine/**
+!CNN Pavament-cracks/Transfert Learning Pavament-cracks/
+!CNN Pavament-cracks/Transfert Learning Pavament-cracks/app_streamlit.py
+!CNN Pavament-cracks/Transfert Learning Pavament-cracks/outputs/
+!CNN Pavament-cracks/Transfert Learning Pavament-cracks/outputs/transfer_learning/
+!CNN Pavament-cracks/Transfert Learning Pavament-cracks/outputs/transfer_learning/pytorch/
+!CNN Pavament-cracks/Transfert Learning Pavament-cracks/outputs/transfer_learning/pytorch/modele_pytorch.py
+!CNN Pavament-cracks/Transfert Learning Pavament-cracks/outputs/transfer_learning/pytorch/model.safetensors
+!CNN Pavament-cracks/Transfert Learning Pavament-cracks/outputs/transfer_learning/pytorch/metadata.json
+!CNN Pavament-cracks/Transfert Learning Pavament-cracks/outputs/transfer_learning/pytorch/ood_params.npz
+!CNN Pavament-cracks/Transfert Learning Pavament-cracks/outputs/transfer_learning/tensorflow/
+!CNN Pavament-cracks/Transfert Learning Pavament-cracks/outputs/transfer_learning/tensorflow/model.keras
+!CNN Pavament-cracks/Transfert Learning Pavament-cracks/outputs/transfer_learning/tensorflow/metadata.json
+!CNN Pavament-cracks/Transfert Learning Pavament-cracks/outputs/transfer_learning/tensorflow/ood_params.npz
+!cout d'action de Exxon Mobil LSTM/
+!cout d'action de Exxon Mobil LSTM/application_streamlit.py
+!cout d'action de Exxon Mobil LSTM/lstm_xom.py
+!cout d'action de Exxon Mobil LSTM/donnees/
+!cout d'action de Exxon Mobil LSTM/donnees/xom_ohlcv.csv
+!cout d'action de Exxon Mobil LSTM/donnees/contextes_ohlcv.csv
+!cout d'action de Exxon Mobil LSTM/outputs/
+!cout d'action de Exxon Mobil LSTM/outputs/metriques.json
+!cout d'action de Exxon Mobil LSTM/outputs/statistiques.json
+!cout d'action de Exxon Mobil LSTM/outputs/ood_lstm.json
+!cout d'action de Exxon Mobil LSTM/outputs/residus_predictions.npz
+!cout d'action de Exxon Mobil LSTM/outputs/modele_final/
+!cout d'action de Exxon Mobil LSTM/outputs/modele_final/config.json
+!cout d'action de Exxon Mobil LSTM/outputs/modele_final/scaler.joblib
+!cout d'action de Exxon Mobil LSTM/outputs/modele_final/lstm_xom.keras
+!cout d'action de Exxon Mobil LSTM/outputs/modele_final/metadata.json
+!cout d'action de Exxon Mobil LSTM/outputs/pytorch/
+!cout d'action de Exxon Mobil LSTM/outputs/pytorch/modele_pytorch.py
+!cout d'action de Exxon Mobil LSTM/outputs/pytorch/model.safetensors
+!cout d'action de Exxon Mobil LSTM/outputs/pytorch/metadata.json
 # Donnees Kaggle trop lourdes pour GitHub : jamais versionnees.
 pavament-crack-data/
 TP NGOUMTSOP TEUZEM Yeiayel/pavament-crack-data/*
