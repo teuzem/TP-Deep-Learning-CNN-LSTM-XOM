@@ -1,4 +1,7 @@
-# Application Streamlit du TP : PyTorch CPU uniquement, versions testées
+# Application Streamlit du TP : PyTorch CPU uniquement, versions testees
+# Python 3.14 sur Streamlit Cloud : pandas 2.3.3 et Pillow 11.3.0
+# sont les premieres versions a fournir une roue cp314 (sinon compilation
+# depuis les sources et echec faute d'en-tetes zlib).
 --extra-index-url https://download.pytorch.org/whl/cpu
 streamlit==1.68.0
 numpy==2.4.6
